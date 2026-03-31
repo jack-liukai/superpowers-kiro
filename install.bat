@@ -1,5 +1,5 @@
 @echo off
-chcp 65001 >nul 2>&1
+chcp 936 >nul 2>&1
 setlocal enabledelayedexpansion
 
 set "KIRO_DIR=%USERPROFILE%\.kiro"
@@ -12,18 +12,19 @@ if "%~1"=="--uninstall" goto :uninstall
 if "%~1"=="-u" goto :uninstall
 
 echo.
-echo === 安装 Superpowers for Kiro ===
+echo === Installing Superpowers for Kiro ===
 echo.
-echo   安装包: %SCRIPT_DIR%
-echo   目标:   %KIRO_DIR%
+echo   Source: %SCRIPT_DIR%
+echo   Target: %KIRO_DIR%
 echo.
 
 if not exist "%SCRIPT_DIR%steering\superpowers.md" (
-    echo [错误] 找不到 steering\superpowers.md，请确认安装包完整。
+    echo [ERROR] steering\superpowers.md not found. Please check the package.
+    pause
     goto :eof
 )
 
-echo [1/3] 复制配置文件...
+echo [1/3] Copying configuration...
 if not exist "%STEERING_DIR%" mkdir "%STEERING_DIR%"
 copy /y "%SCRIPT_DIR%steering\superpowers.md" "%STEERING_DIR%\superpowers.md" >nul
 echo   OK: ~/.kiro/steering/superpowers.md
@@ -46,7 +47,7 @@ for %%S in (
 )
 
 echo.
-echo [2/3] 复制代理定义...
+echo [2/3] Copying agents...
 if not exist "%AGENTS_DIR%" mkdir "%AGENTS_DIR%"
 for %%A in (
     code-reviewer
@@ -60,24 +61,25 @@ for %%A in (
 )
 
 echo.
-echo === 安装完成！ ===
+echo === Installation Complete! ===
 echo.
-echo   已安装 14 个技能和代理到 ~/.kiro/
-echo   重启 Kiro 后生效。
+echo   14 skills and agents installed to ~/.kiro/
+echo   Restart Kiro to apply changes.
 echo.
-echo   验证: 在 Kiro 中输入 /using-superpowers
-echo   卸载: install.bat --uninstall
+echo   Verify: Type /using-superpowers in Kiro
+echo   Uninstall: install.bat --uninstall
 echo.
+pause
 goto :eof
 
 :uninstall
 echo.
-echo === 卸载 Superpowers for Kiro ===
+echo === Uninstalling Superpowers for Kiro ===
 echo.
 
 if exist "%STEERING_DIR%\superpowers.md" (
     del /f "%STEERING_DIR%\superpowers.md"
-    echo   已删除: steering/superpowers.md
+    echo   Deleted: steering/superpowers.md
 )
 
 for %%S in (
@@ -90,13 +92,13 @@ for %%S in (
 ) do (
     if exist "%SKILLS_DIR%\%%S\SKILL.md" (
         del /f "%SKILLS_DIR%\%%S\SKILL.md"
-        echo   已删除: skills/%%S/SKILL.md
+        echo   Deleted: skills/%%S/SKILL.md
     )
     if exist "%SKILLS_DIR%\%%S" (
         dir /b "%SKILLS_DIR%\%%S" 2>nul | findstr "." >nul
         if errorlevel 1 (
             rmdir "%SKILLS_DIR%\%%S"
-            echo   已删除空目录: skills/%%S
+            echo   Deleted empty dir: skills/%%S
         )
     )
 )
@@ -106,7 +108,7 @@ for %%A in (
 ) do (
     if exist "%AGENTS_DIR%\%%A.md" (
         del /f "%AGENTS_DIR%\%%A.md"
-        echo   已删除: agents/%%A.md
+        echo   Deleted: agents/%%A.md
     )
 )
 
@@ -114,11 +116,12 @@ if exist "%AGENTS_DIR%" (
     dir /b "%AGENTS_DIR%" 2>nul | findstr "." >nul
     if errorlevel 1 (
         rmdir "%AGENTS_DIR%"
-        echo   已删除空目录: agents
+        echo   Deleted empty dir: agents
     )
 )
 
 echo.
-echo === 卸载完成！ ===
+echo === Uninstallation Complete! ===
 echo.
+pause
 goto :eof

@@ -1,34 +1,34 @@
 # Superpowers for Kiro
 
-[English](./README_EN.md) | 简体中文
+English | [简体中文](./README_CN.md)
 
-将 [Superpowers](https://github.com/obra/superpowers) 技能库适配到 [Kiro IDE](https://kiro.dev/)，为 Kiro 提供结构化的 AI 辅助开发工作流。
+Adapts the [Superpowers](https://github.com/obra/superpowers) skills library to [Kiro IDE](https://kiro.dev/), providing structured AI-assisted development workflows for Kiro.
 
-## ✨ 这是什么
+## ✨ What is This
 
-Superpowers 是一套经过验证的 AI 编码工作流技能库，包含 14 个核心技能，覆盖从需求设计、代码实现、测试、调试到代码审查的完整开发流程。
+Superpowers is a proven AI coding workflow skills library containing 14 core skills that cover the complete development process from requirements design, code implementation, testing, debugging to code review.
 
-本包将 Superpowers 适配到 Kiro IDE：
+This package adapts Superpowers to Kiro IDE:
 
-- **Steering 引导**：每次对话自动加载核心引导规则
-- **技能适配层**：14 个技能文件，Kiro 原生自动发现和激活
-- **工具映射**：Claude Code 工具名映射为 Kiro 等价工具
+- **Steering Guidance**: Automatically loads core guidance rules in every conversation
+- **Skills Adaptation Layer**: 14 skill files with native Kiro auto-discovery and activation
+- **Tool Mapping**: Claude Code tool names mapped to Kiro equivalents
 
-## 📋 前置条件
+## 📋 Prerequisites
 
-- [Kiro IDE](https://kiro.dev/downloads/) 已安装
-- Windows: CMD 命令提示符
+- [Kiro IDE](https://kiro.dev/downloads/) installed
+- Windows: CMD Command Prompt
 - Mac/Linux: Bash
 
-## 🚀 安装
+## 🚀 Installation
 
 ### Windows
 
 ```cmd
-:: 1. 解压安装包到任意目录
-::    例如解压到: D:\tools\superpowers-kiro
+:: 1. Extract the package to any directory
+::    For example: D:\tools\superpowers-kiro
 
-:: 2. 执行：
+:: 2. Run:
 cd /d D:\tools\superpowers-kiro
 install.bat
 ```
@@ -36,160 +36,160 @@ install.bat
 ### Mac / Linux
 
 ```bash
-# 1. 解压安装包到任意目录
-#    例如解压到: ~/tools/superpowers-kiro
+# 1. Extract the package to any directory
+#    For example: ~/tools/superpowers-kiro
 
-# 2. 执行安装脚本
+# 2. Run the installation script
 cd ~/tools/superpowers-kiro
 chmod +x install.sh
 ./install.sh
 ```
 
-### 安装过程
+### Installation Process
 
-脚本会自动完成：
+The script will automatically:
 
-1. **复制 Steering 引导文件** → `~/.kiro/steering/superpowers.md`
-2. **复制 14 个技能适配层** → `~/.kiro/skills/*/SKILL.md`
-3. **复制代理定义文件** → `~/.kiro/agents/code-reviewer.md`
+1. **Copy Steering guidance file** → `~/.kiro/steering/superpowers.md`
+2. **Copy 14 skill adaptation layers** → `~/.kiro/skills/*/SKILL.md`
+3. **Copy agent definition file** → `~/.kiro/agents/code-reviewer.md`
 
-### 验证安装
+### Verify Installation
 
-重启 Kiro，在聊天中输入 `/using-superpowers`，如果能激活该技能，说明安装成功。
+Restart Kiro, type `/using-superpowers` in chat. If the skill activates, installation was successful.
 
-## 📖 使用方法
+## 📖 Usage
 
-### 自动激活
+### Auto-Activation
 
-Kiro 会根据你的请求自动匹配技能描述并激活：
+Kiro will automatically match and activate skills based on your requests:
 
-| 你说的话 | 自动激活的技能 |
-|---------|--------------|
-| "帮我设计一个新功能" | brainstorming |
-| "这个测试失败了" | systematic-debugging |
-| "帮我实现这个需求" | test-driven-development |
-| "功能做完了" | verification-before-completion |
-| "帮我写个实施计划" | writing-plans |
+| What You Say | Auto-Activated Skill |
+|-------------|---------------------|
+| "Help me design a new feature" | brainstorming |
+| "This test is failing" | systematic-debugging |
+| "Help me implement this requirement" | test-driven-development |
+| "The feature is done" | verification-before-completion |
+| "Help me write an implementation plan" | writing-plans |
 
-### 手动激活
+### Manual Activation
 
-在聊天输入框中输入 `/` 可以看到所有可用技能：
-
-```
-/brainstorming                   - 头脑风暴，设计阶段
-/test-driven-development         - TDD 红绿重构
-/systematic-debugging            - 系统化调试
-/verification-before-completion  - 完成前验证
-/writing-plans                   - 编写实施计划
-/executing-plans                 - 执行实施计划
-/using-git-worktrees             - Git 工作树隔离
-/finishing-a-development-branch  - 完成开发分支
-/requesting-code-review          - 请求代码审查
-/receiving-code-review           - 接收代码审查
-/dispatching-parallel-agents     - 并行任务调度
-/subagent-driven-development     - 子代理驱动开发
-/writing-skills                  - 编写新技能
-/using-superpowers               - 技能系统说明
-```
-
-### 典型工作流
-
-**开发新功能：**
+Type `/` in the chat input to see all available skills:
 
 ```
-你：我想给项目添加用户认证功能
+/brainstorming                   - Brainstorming, design phase
+/test-driven-development         - TDD red-green-refactor
+/systematic-debugging            - Systematic debugging
+/verification-before-completion  - Verification before completion
+/writing-plans                   - Write implementation plans
+/executing-plans                 - Execute implementation plans
+/using-git-worktrees             - Git worktree isolation
+/finishing-a-development-branch  - Finish development branch
+/requesting-code-review          - Request code review
+/receiving-code-review           - Receive code review
+/dispatching-parallel-agents     - Parallel task dispatch
+/subagent-driven-development     - Subagent-driven development
+/writing-skills                  - Write new skills
+/using-superpowers               - Skill system instructions
 ```
 
-Kiro 自动引导：
+### Typical Workflows
 
-1. **brainstorming** → 澄清需求、提出方案、确认设计
-2. **writing-plans** → 拆分为细粒度实施任务
-3. **executing-plans** → 逐任务执行，带检查点
-4. **test-driven-development** → 先写测试再写代码
-5. **verification-before-completion** → 完成前验证
-6. **finishing-a-development-branch** → 合并/PR/清理
-
-**修复 Bug：**
+**Developing a New Feature:**
 
 ```
-你：登录页面点击提交后白屏了
+You: I want to add user authentication to the project
 ```
 
-Kiro 自动激活 systematic-debugging，引导系统性排查根因。
+Kiro automatically guides through:
 
-## 🎯 技能列表
+1. **brainstorming** → Clarify requirements, propose solutions, confirm design
+2. **writing-plans** → Break down into fine-grained implementation tasks
+3. **executing-plans** → Execute tasks one by one with checkpoints
+4. **test-driven-development** → Write tests before code
+5. **verification-before-completion** → Verify before completion
+6. **finishing-a-development-branch** → Merge/PR/cleanup
 
-### 流程技能
+**Fixing a Bug:**
 
-| 技能 | 说明 |
-|------|------|
-| brainstorming | 编码前先设计，一次问一个问题，提出2-3方案 |
-| writing-plans | 为工程师编写2-5分钟的细粒度实施任务 |
-| executing-plans | 加载计划、逐批执行、人工检查点 |
-| finishing-a-development-branch | 验证测试 → 合并/PR/保持/丢弃 |
+```
+You: The login page goes blank after clicking submit
+```
 
-### 纪律技能
+Kiro automatically activates systematic-debugging to guide systematic root cause analysis.
 
-| 技能 | 说明 |
-|------|------|
-| test-driven-development | RED-GREEN-REFACTOR，先测后码 |
-| systematic-debugging | 4阶段根因分析，不修复不调查 |
-| verification-before-completion | 没有验证证据 = 不能声明完成 |
+## 🎯 Skills List
 
-### 协作技能
+### Process Skills
 
-| 技能 | 说明 |
-|------|------|
-| requesting-code-review | 完成任务后请求代码审查 |
-| receiving-code-review | 技术评估反馈，而非盲目实现 |
-| dispatching-parallel-agents | 独立问题并行调查（Kiro 回退为顺序执行） |
-| subagent-driven-development | 每任务两阶段审查（Kiro 回退为顺序执行） |
+| Skill | Description |
+|-------|-------------|
+| brainstorming | Design before coding, ask one question at a time, propose 2-3 solutions |
+| writing-plans | Write fine-grained implementation tasks for engineers (2-5 minutes each) |
+| executing-plans | Load plan, execute in batches, manual checkpoints |
+| finishing-a-development-branch | Verify tests → merge/PR/keep/discard |
 
-### 工具技能
+### Discipline Skills
 
-| 技能 | 说明 |
-|------|------|
-| using-git-worktrees | Git 工作树隔离开发 |
-| writing-skills | 编写新技能的方法论 |
+| Skill | Description |
+|-------|-------------|
+| test-driven-development | RED-GREEN-REFACTOR, tests before code |
+| systematic-debugging | 4-stage root cause analysis, don't fix without investigation |
+| verification-before-completion | No verification evidence = cannot claim completion |
 
-### 元技能
+### Collaboration Skills
 
-| 技能 | 说明 |
-|------|------|
-| using-superpowers | 技能系统入口，确保 AI 使用技能 |
+| Skill | Description |
+|-------|-------------|
+| requesting-code-review | Request code review after completing tasks |
+| receiving-code-review | Technical evaluation of feedback, not blind implementation |
+| dispatching-parallel-agents | Independent problems investigated in parallel (falls back to sequential in Kiro) |
+| subagent-driven-development | Two-stage review per task (falls back to sequential in Kiro) |
 
-## ⚙️ Kiro 适配说明
+### Tool Skills
 
-### 工具映射
+| Skill | Description |
+|-------|-------------|
+| using-git-worktrees | Git worktree isolation for development |
+| writing-skills | Methodology for writing new skills |
 
-| 技能引用 | Kiro 等价物 |
-|---------|-----------|
-| `Read` | 内置 `read` 工具 |
-| `Write` | 内置 `write` 工具 |
-| `Edit` | 内置 `edit` 工具 |
-| `Bash` | 内置 `shell` 工具 |
-| `TodoWrite` | 无等价物，在对话上下文中追踪任务 |
-| `Skill` 工具 | Kiro 原生自动激活 或 `/skill-name` |
-| `Task` 工具（子代理） | 无等价物，回退到单会话执行 |
+### Meta Skills
 
-### 已知限制
+| Skill | Description |
+|-------|-------------|
+| using-superpowers | Skill system entry point, ensures AI uses skills |
 
-1. **无子代理支持**：Kiro 没有子代理调度工具。`subagent-driven-development` 和 `dispatching-parallel-agents` 回退到单会话顺序执行。
-2. **无 TodoWrite**：回退到对话上下文中维护任务状态。
-3. **无可视化伴侣**：`brainstorming` 的浏览器可视化不可用，自动回退到纯文本。
+## ⚙️ Kiro Adaptation Notes
 
-## 📁 目录结构
+### Tool Mapping
 
-### 安装包目录结构
+| Skill Reference | Kiro Equivalent |
+|----------------|-----------------|
+| `Read` | Built-in `read` tool |
+| `Write` | Built-in `write` tool |
+| `Edit` | Built-in `edit` tool |
+| `Bash` | Built-in `shell` tool |
+| `TodoWrite` | No equivalent, track tasks in conversation context |
+| `Skill` tool | Kiro native auto-activation or `/skill-name` |
+| `Task` tool (subagent) | No equivalent, falls back to single-session execution |
+
+### Known Limitations
+
+1. **No subagent support**: Kiro doesn't have subagent dispatch tools. `subagent-driven-development` and `dispatching-parallel-agents` fall back to single-session sequential execution.
+2. **No TodoWrite**: Falls back to maintaining task state in conversation context.
+3. **No visual companion**: `brainstorming` browser visualization unavailable, automatically falls back to plain text.
+
+## 📁 Directory Structure
+
+### Package Directory Structure
 
 ```
 superpowers-kiro/
-├── install.bat              # Windows 安装脚本（CMD，需管理员权限）
-├── install.sh               # Mac/Linux 安装脚本
-├── README.md                # 本文件
+├── install.bat              # Windows installation script (CMD, requires admin)
+├── install.sh               # Mac/Linux installation script
+├── README.md                # This file
 ├── steering/
-│   └── superpowers.md       # 全局引导（inclusion: always）
-├── skills/                  # 14 个技能适配层（完整内容嵌入）
+│   └── superpowers.md       # Global guidance (inclusion: always)
+├── skills/                  # 14 skill adaptation layers (full content embedded)
 │   ├── brainstorming/SKILL.md
 │   ├── test-driven-development/SKILL.md
 │   ├── systematic-debugging/SKILL.md
@@ -204,23 +204,23 @@ superpowers-kiro/
 │   ├── subagent-driven-development/SKILL.md
 │   ├── writing-skills/SKILL.md
 │   └── using-superpowers/SKILL.md
-└── agents/                  # 代理定义
+└── agents/                  # Agent definitions
     └── code-reviewer.md
 ```
 
-### 安装后 `~/.kiro/` 目录结构
+### Post-Installation `~/.kiro/` Directory Structure
 
 ```
 ~/.kiro/
 ├── steering/
-│   └── superpowers.md       # 引导文件（副本）
+│   └── superpowers.md       # Guidance file (copy)
 ├── skills/
-│   └── */SKILL.md           # 14 个技能（副本）
+│   └── */SKILL.md           # 14 skills (copies)
 └── agents/
-    └── code-reviewer.md     # 代理定义（副本）
+    └── code-reviewer.md     # Agent definition (copy)
 ```
 
-## 🗑️ 卸载
+## 🗑️ Uninstallation
 
 ### Windows
 
@@ -236,59 +236,59 @@ cd ~/tools/superpowers-kiro
 ./install.sh --uninstall
 ```
 
-## 🔄 更新
+## 🔄 Updates
 
-1. 下载新版本安装包
-2. 解压覆盖旧版本
-3. 重新运行安装脚本
+1. Download the new version package
+2. Extract and overwrite the old version
+3. Re-run the installation script
 
-## 🎨 自定义
+## 🎨 Customization
 
-### 修改引导行为
+### Modifying Guidance Behavior
 
-编辑 `~/.kiro/steering/superpowers.md`。
+Edit `~/.kiro/steering/superpowers.md`.
 
-### 添加项目特定技能
+### Adding Project-Specific Skills
 
-在项目的 `.kiro/skills/` 目录下创建新技能：
+Create new skills in your project's `.kiro/skills/` directory:
 
 ```bash
 mkdir -p .kiro/skills/my-skill
 ```
 
-创建 `.kiro/skills/my-skill/SKILL.md`：
+Create `.kiro/skills/my-skill/SKILL.md`:
 
 ```markdown
 ---
 name: my-skill
-description: 描述何时使用这个技能
+description: When to use this skill
 ---
 
 # My Custom Skill
 
-你的技能内容...
+Your skill content...
 ```
 
-项目级技能优先级高于全局技能。
+Project-level skills take precedence over global skills.
 
-## 🔧 故障排查
+## 🔧 Troubleshooting
 
-### 技能未自动激活
+### Skills Not Auto-Activating
 
-1. 确认 `~/.kiro/skills/` 下有对应目录和 `SKILL.md`
-2. 尝试手动输入 `/skill-name` 激活
+1. Confirm the corresponding directory and `SKILL.md` exist under `~/.kiro/skills/`
+2. Try manually activating with `/skill-name`
 
-### Steering 未加载
+### Steering Not Loading
 
-1. 确认 `~/.kiro/steering/superpowers.md` 存在
-2. 检查文件开头是否有 `--- inclusion: always ---`
+1. Confirm `~/.kiro/steering/superpowers.md` exists
+2. Check if the file starts with `--- inclusion: always ---`
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
 - [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent
 - [Kiro](https://kiro.dev/) by AWS
-- [Agent Skills](https://agentskills.io) 开放标准
+- [Agent Skills](https://agentskills.io) open standard
 
 ## 📄 License
 
-MIT License - 详见 [LICENSE](./LICENSE) 文件
+MIT License - See [LICENSE](./LICENSE) file for details
